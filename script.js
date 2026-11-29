@@ -126,18 +126,13 @@ if (stickyCta && heroCta && "IntersectionObserver" in window) {
 // ==== Bloques de confianza ====
 // Cada bloque queda oculto hasta que su flag sea true. Para revisarlos antes de publicarlos,
 // abre la portada con ?vista-previa al final (por ejemplo localhost:5500/?vista-previa).
-const MOSTRAR_PAGINAS_REALES = false;
 const MOSTRAR_TESTIMONIO = false;
-const MOSTRAR_QUIENES_SOMOS = false; // TODO: completa tu foto, nombre y texto en index.html
 
-// TODO: estos negocios son DATOS DE EJEMPLO, no existen. Reemplázalos por páginas reales
-// (con permiso de sus dueños) antes de cambiar MOSTRAR_PAGINAS_REALES a true.
+// Páginas reales de emprendedores (con permiso de sus dueños). La sección aparece sola
+// cuando hay al menos una; mientras la lista esté vacía, queda oculta.
 // "enlace" es lo que va después de serviceplanet.cl/
-const paginasReales = [
-  { nombre: "Pastelería de ejemplo", rubro: "Repostería", comuna: "Maipú", enlace: "ejemplo-pasteleria" },
-  { nombre: "Gasfitería de ejemplo", rubro: "Gasfitería", comuna: "Puente Alto", enlace: "ejemplo-gasfiteria" },
-  { nombre: "Clases de ejemplo", rubro: "Clases particulares", comuna: "Ñuñoa", enlace: "ejemplo-clases" }
-];
+// Ejemplo: { nombre: "Pastelería Camila", rubro: "Repostería", comuna: "Maipú", enlace: "pasteleria-camila" }
+const paginasReales = [];
 
 // TODO: este testimonio es un EJEMPLO, no es real. Reemplázalo por uno real (con permiso)
 // antes de cambiar MOSTRAR_TESTIMONIO a true. "foto" puede quedar vacía: se muestra la inicial.
@@ -167,7 +162,7 @@ function avatarInicial(nombre) {
   return avatar;
 }
 
-if (mostrarBloque("paginas-reales", MOSTRAR_PAGINAS_REALES)) {
+if (paginasReales.length && mostrarBloque("paginas-reales", true)) {
   const grid = document.querySelector("#showcase-grid");
   paginasReales.forEach((pagina) => {
     const card = document.createElement("a");
@@ -197,7 +192,6 @@ if (mostrarBloque("testimonio", MOSTRAR_TESTIMONIO)) {
   tarjeta.querySelector("figcaption").prepend(foto);
 }
 
-mostrarBloque("quienes-somos", MOSTRAR_QUIENES_SOMOS);
 
 // ==== Video del editor en "Cómo funciona" ====
 // Puede ser un video de YouTube (escribe su ID en "youtube") o un archivo subido

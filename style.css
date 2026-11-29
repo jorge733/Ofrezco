@@ -137,19 +137,20 @@ h1 em { color: var(--blue); font-style: normal; }
 .testimonial figcaption { align-items: center; display: flex; gap: 12px; margin-top: 26px; }
 .testimonial figcaption img { border-radius: 50%; height: 47px; object-fit: cover; width: 47px; }
 .testimonial figcaption strong { display: block; font-size: .95rem; }.testimonial figcaption small { color: var(--muted); font-size: .85rem; }
-/* Quiénes somos (oculto con un flag en script.js) */
+/* Quiénes somos */
 .about { padding: 0 0 100px; }
 .about-card { align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: 24px; display: grid; gap: 36px; grid-template-columns: auto 1fr; margin: 0 auto; max-width: 860px; padding: 40px 44px; }
 .about-photo { border-radius: 50%; height: 120px; object-fit: cover; width: 120px; }
-.about-photo-empty { align-items: center; background: var(--mist); border: 2px dashed #b9c8ea; color: var(--muted); display: flex; font-size: .8rem; font-weight: 600; justify-content: center; }
+.about-logo { background: var(--mist); object-fit: contain; padding: 22px; }
 .about h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); margin-bottom: 14px; }
 .about-text p:not(.eyebrow) { color: #536176; font-size: 1.02rem; line-height: 1.65; }
+.about-text p:not(.eyebrow) + p { margin-top: 12px; }
 /* Aviso visible solo en ?vista-previa, para no confundir datos de ejemplo con reales */
-.testimonial-section.preview-mode, .about.preview-mode { padding-top: 64px; }
+.testimonial-section.preview-mode { padding-top: 64px; }
 [data-flag].preview-mode { outline: 2px dashed var(--orange); outline-offset: -10px; position: relative; }
 [data-flag].preview-mode::before { background: var(--orange); border-radius: 999px; color: var(--white); content: "VISTA PREVIA · DATOS DE EJEMPLO"; font-size: .65rem; font-weight: 700; left: 50%; letter-spacing: .12em; padding: 5px 12px; position: absolute; top: 18px; transform: translateX(-50%); white-space: nowrap; z-index: 1; }
 @media (max-width: 980px) { .showcase-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 780px) { .showcase { padding: 78px 0; }.about { padding-bottom: 78px; }.showcase[hidden] + .testimonial-section { padding-top: 78px; }.testimonial, .about-card { padding: 30px 26px; }.about-card { gap: 22px; grid-template-columns: 1fr; justify-items: start; } }
+@media (max-width: 780px) { .showcase { padding: 78px 0; }.about { padding-bottom: 78px; }.showcase[hidden] + .testimonial-section { padding-top: 78px; }.testimonial, .about-card { padding: 30px 26px; }.about-card { gap: 22px; grid-template-columns: 1fr; justify-items: start; }.about-photo { height: 88px; width: 88px; }.about-logo { padding: 16px; } }
 @media (max-width: 600px) { .showcase-grid { grid-template-columns: 1fr; }.testimonial { box-shadow: 10px 12px 0 var(--orange); } }
 @media (prefers-reduced-motion: reduce) { .showcase-card { transition: none; }.showcase-card:hover { transform: none; } }
 /* Video o GIF del editor en "Cómo funciona" (oculto hasta que exista, script.js) */

@@ -137,8 +137,8 @@
       </div>
     </section>
 
-    <!-- Páginas reales: se arma desde la lista "paginasReales" de script.js y queda oculta
-         hasta que MOSTRAR_PAGINAS_REALES sea true. TODO: cargar negocios reales (con su permiso). -->
+    <!-- Páginas reales: se arma desde la lista "paginasReales" de script.js.
+         Queda oculta mientras esa lista esté vacía. -->
     <section class="showcase" id="paginas-reales" data-flag hidden>
       <div class="container">
         <p class="eyebrow">PÁGINAS REALES</p>
@@ -201,18 +201,16 @@
       </div>
     </section>
 
-    <!-- Quiénes somos: oculto hasta que MOSTRAR_QUIENES_SOMOS sea true en script.js.
-         TODO: escribe tu nombre y tus 2 líneas, y cambia el círculo por tu foto, por ejemplo:
-         <img class="about-photo" src="tu-foto.jpg" alt="Foto de TU NOMBRE" width="120" height="120" loading="lazy" decoding="async"> -->
-    <section class="about" id="quienes-somos" data-flag hidden>
+    <!-- Quiénes somos -->
+    <section class="about" id="quienes-somos">
       <div class="container">
         <div class="about-card">
-          <div class="about-photo about-photo-empty" aria-hidden="true">Tu foto</div>
+          <img class="about-photo about-logo" src="logo.svg" alt="" width="120" height="120" loading="lazy" decoding="async">
           <div class="about-text">
             <p class="eyebrow">QUIÉNES SOMOS</p>
-            <h2>Hola, soy [Tu nombre].</h2>
-            <p>[Línea 1: por qué creaste ServicePlanet.]</p>
-            <p>[Línea 2: qué quieres lograr con los emprendedores que lo usan.]</p>
+            <h2>Hecho en Chile, para emprendedores.</h2>
+            <p>ServicePlanet es un proyecto chileno que nació de algo simple: muchos emprendedores venden por WhatsApp e Instagram, pero no tienen un lugar donde mostrar todo lo que ofrecen.</p>
+            <p>Por eso te ayudamos a crear gratis tu página, con tus precios, tus fotos y un botón directo a tu WhatsApp. Sin saber de diseño y en pocos minutos, para que tú te dediques a lo tuyo: atender a tus clientes.</p>
           </div>
         </div>
       </div>
