@@ -180,3 +180,20 @@ h1 em { color: var(--blue); font-style: normal; }
   html { scroll-behavior: auto; }
   .button:hover, .whatsapp-button:hover, .step-card:hover, .product:hover .product-arrow { transform: none; }
 }
+
+/* Revelado de líneas del título (line-reveal.js). Cambia el color del bloque con --line-reveal-block */
+.line-reveal { --line-reveal-block: var(--orange); }
+.cta .line-reveal { --line-reveal-block: var(--blue); } /* la sección ya es naranja: el bloque va en azul para que se vea */
+.line-reveal__row { display: block; }
+.line-reveal__line { clip-path: inset(0 100% 0 0); display: inline-block; margin: -.08em -.05em; padding: .08em .05em; position: relative; white-space: nowrap; }
+.line-reveal__block { background: var(--line-reveal-block); inset: 0; pointer-events: none; position: absolute; transform: scaleX(1); transform-origin: right center; }
+.line-reveal--left .line-reveal__line { clip-path: inset(0 0 0 100%); }
+.line-reveal--left .line-reveal__block { transform-origin: left center; }
+.line-reveal.is-animating .line-reveal__line { clip-path: inset(0 0 0 0); transition: clip-path .6s cubic-bezier(.215, .61, .355, 1) calc(var(--i) * .15s); }
+.line-reveal.is-animating .line-reveal__block { transform: scaleX(0); transition: transform .6s cubic-bezier(.645, .045, .355, 1) calc(var(--i) * .15s + .3s); }
+.line-reveal.is-done .line-reveal__line { clip-path: none; transition: none; }
+.line-reveal.is-done .line-reveal__block { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .line-reveal .line-reveal__line { clip-path: none; transition: none; }
+  .line-reveal .line-reveal__block { display: none; }
+}
