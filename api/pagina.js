@@ -38,13 +38,13 @@ async function buscarNegocio(slug) {
 // Servicios del negocio (solo texto, sin fotos), para contárselos a Google
 async function leerProductos(uid) {
   try {
-    const mascara = ["nombre", "precio", "descripcion"].map((c) => `&mask.fieldPaths=${c}`).join("");
+    const mascara = ["nombre", "precio", "descripcion", "oculto"].map((c) => `&mask.fieldPaths=${c}`).join("");
     const respuesta = await fetch(`${FIRESTORE}/perfiles/${uid}/productos?key=${API_KEY}&pageSize=100${mascara}`);
     if (!respuesta.ok) return [];
     const { documents = [] } = await respuesta.json();
     return documents
-      .map(({ fields = {} }) => Object.fromEntries(Object.entries(fields).map(([c, v]) => [c, v.stringValue ?? ""])))
-      .filter((p) => p.nombre);
+      .map(({ fields = {} }) => Object.fromEntries(Object.entries(fields).map(([c, v]) => [c, v.stringValue ?? v.booleanValue ?? ""])))
+      .filter((p) => p.nombre && p.oculto !== true); // los pausados no se muestran en la página, tampoco a Google
   } catch {
     return [];
   }
@@ -103,6 +103,7 @@ function etiquetas(slug, negocio) {
   const version = Date.parse(negocio.actualizado || "") || 0;
   const imagen = `${SITIO}/api/og-imagen?slug=${slug}&v=${version.toString(36)}`;
   return [
+    `<meta name="robots" content="max-image-preview:large">`,
     `<meta name="description" content="${escapar(descripcion)}">`,
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:type" content="website">`,
@@ -131,7 +132,13 @@ module.exports = async (req, res) => {
     if (negocio?.nombre) {
       html = html
         .replace(/<title>.*?<\/title>/, () => `<title>${escapar(tituloDe(negocio))}</title>`)
-        .replace(/<!-- og:inicio -->[\s\S]*?<!-- og:fin -->/, () => etiquetas(slug, negocio)); // con () => un "$" en el texto no se interpreta
+        .replace(/<!-- og:inicio -->[\s\S]*?<!-- og:fin -->/, () => etiquetas(slug, negocio)) // con () => un "$" en el texto no se interpreta
+        // El nombre, la zona y la descripción ya van escritos en el HTML: los buscadores los leen
+        // sin esperar a pagina.js (que después los vuelve a escribir igual)
+        .replace('<h1 id="c-nombre"></h1>', () => `<h1 id="c-nombre">${escapar(negocio.nombre)}</h1>`)
+        .replace('<strong id="c-mini-nombre"></strong>', () => `<strong id="c-mini-nombre">${escapar(negocio.nombre)}</strong>`)
+        .replace('<p class="pro-location" id="c-zona"></p>', () => `<p class="pro-location" id="c-zona">${negocio.zona ? `📍 ${escapar(negocio.zona)}` : ""}</p>`)
+        .replace('<p class="pro-description" id="c-descripcion"></p>', () => `<p class="pro-description" id="c-descripcion">${escapar(negocio.descripcion || "")}</p>`);
     } else {
       estado = 404; // pagina.js muestra el aviso de "página no encontrada"
       html = html.replace("<!-- og:inicio -->", '<meta name="robots" content="noindex">\n  <!-- og:inicio -->');
