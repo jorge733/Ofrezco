@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="app.css?v=5">
+  <link rel="stylesheet" href="app.css?v=6">
 </head>
 <body>
 
@@ -88,6 +88,16 @@
       </div>
     </section>
 
+    <!-- Próximos pasos: guía para completar la página después de crearla -->
+    <section class="panel-card next-steps" id="next-steps" data-view="inicio" hidden>
+      <div class="card-head">
+        <h2>Completa tu página</h2>
+        <span class="next-progress" id="next-progress"></span>
+      </div>
+      <p class="panel-hint">Tu página ya está publicada. Estos pasos la hacen más atractiva para tus clientes.</p>
+      <ol class="next-list" id="next-list"></ol>
+    </section>
+
     <!-- Vista previa de la página pública, en PC o en móvil -->
     <section class="panel-card preview-card" id="preview-card" data-view="inicio" hidden>
       <div class="card-head">
@@ -106,9 +116,34 @@
 
       <section class="panel-card" data-view="perfil">
         <div class="card-head">
-          <h2>Tu perfil</h2>
+          <h2 id="profile-title">Tu perfil</h2>
           <button class="button button-small button-outline" type="button" id="profile-edit" hidden>Editar datos</button>
         </div>
+
+        <!-- Creación rápida: lo mínimo para tener la página publicada; el resto se completa después -->
+        <form class="form quick-form" id="quick-form" hidden novalidate>
+          <p class="step-intro">Crea tu página en 1 minuto: solo necesitamos 3 datos. Logo, horario, redes y diseño los agregas cuando quieras.</p>
+          <label>¿Cómo se llama tu negocio?
+            <input id="q-nombre" required maxlength="60" placeholder="Ej: Rueda Libre, María Pastelería" autocomplete="organization">
+          </label>
+          <label>Tu WhatsApp <small class="field-hint">Ahí te escribirán tus clientes.</small>
+            <input id="q-whatsapp" type="tel" required placeholder="+56 9 1234 5678" autocomplete="tel">
+          </label>
+          <label>Tu enlace <small class="field-hint">Lo creamos con tu nombre. Puedes cambiarlo.</small>
+            <span class="input-prefix"><span>serviceplanet.cl/</span><input id="q-slug" required maxlength="40" placeholder="maria-pasteleria" spellcheck="false"></span>
+            <small class="slug-status" id="q-slug-estado" aria-live="polite"></small>
+          </label>
+          <fieldset class="form-group">
+            <legend>¿A qué te dedicas? <small>(opcional)</small></legend>
+            <div class="rubro-picker" id="q-rubros"></div>
+            <small class="field-hint">Te dejamos una descripción y servicios de ejemplo para que tu página no parta vacía. Los editas o borras cuando quieras.</small>
+          </fieldset>
+          <p class="form-message" id="quick-message" role="alert"></p>
+          <div class="form-actions">
+            <button class="button" type="submit" id="quick-submit">Crear mi página 🚀</button>
+            <button class="link-button" type="button" id="quick-full">Prefiero completar todos los datos ahora</button>
+          </div>
+        </form>
 
         <!-- Vista del perfil guardado -->
         <div class="profile-view" id="profile-view" hidden>
@@ -249,7 +284,8 @@
             </div>
           </fieldset>
           <label>Tu enlace
-            <span class="input-prefix"><span>serviceplanet.cl/</span><input id="p-slug" required maxlength="40" placeholder="maria-pasteleria"></span>
+            <span class="input-prefix"><span>serviceplanet.cl/</span><input id="p-slug" required maxlength="40" placeholder="maria-pasteleria" spellcheck="false"></span>
+            <small class="slug-status" id="p-slug-estado" aria-live="polite"></small>
           </label>
           </div>
 
@@ -415,7 +451,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <script type="module" src="panel.js?v=5"></script>
+  <script type="module" src="panel.js?v=6"></script>
   <script type="module" src="tienda.js?v=3"></script>
 </body>
 </html>
