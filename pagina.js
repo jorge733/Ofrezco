@@ -129,6 +129,14 @@ function decorarDiseno() {
   }
 }
 
+// Quita el esqueleto de carga con un fundido suave
+function ocultarCarga() {
+  const estado = $("#estado");
+  estado.classList.add("listo");
+  setTimeout(() => { estado.hidden = true; }, 300);
+}
+$("#estado-reintentar").addEventListener("click", () => location.reload());
+
 async function cargar() {
   const slug = obtenerSlug();
   if (!slug) return noEncontrado();
@@ -152,7 +160,9 @@ async function cargar() {
     mostrar(perfilSnap.data(), productosSnap.docs.map((d) => d.data()));
   } catch (error) {
     console.error(error);
-    $("#estado").textContent = "No pudimos cargar esta página. Revisa tu conexión e inténtalo de nuevo.";
+    $("#estado").classList.add("error");
+    $("#estado-texto").textContent = "";
+    $("#estado-error").hidden = false;
     return;
   }
 
@@ -332,7 +342,7 @@ function mostrar(datos, productos) {
   actualizarBotonWhatsapp();
   decorarDiseno();
 
-  $("#estado").hidden = true;
+  ocultarCarga();
   $("#catalogo").hidden = false;
   $("#c-whatsapp").hidden = false;
   ubicarFormulario();
@@ -598,7 +608,7 @@ async function dibujarTurnos() {
     caja.innerHTML = '<p class="panel-hint">Ese día no hay atención. Prueba otra fecha.</p>';
     return;
   }
-  caja.innerHTML = '<p class="panel-hint">Buscando horas libres…</p>';
+  caja.innerHTML = '<p class="cargando-fila">Buscando horas libres…</p>';
 
   // Turnos desde la apertura hasta el cierre (si cierra pasada la medianoche, llegamos hasta las 24:00)
   const turno = perfil.turno || 60;

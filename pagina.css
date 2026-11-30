@@ -294,3 +294,22 @@ body[data-diseno="vehiculos"] .pro-service .product-info { margin-bottom: 14px; 
   [data-diseno="vehiculos"] .pro-id { padding-bottom: 32px; padding-top: 32px; }
   [data-diseno="vehiculos"] .pro-services { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Carga de la página: esqueleto con la forma de la página real ---------- */
+.esqueleto { background: var(--canvas); inset: 0; overflow: hidden; position: fixed; transition: opacity .3s ease; z-index: 50; }
+.esqueleto.listo { opacity: 0; pointer-events: none; }
+.esq { animation: brillo 1.4s ease-in-out infinite; background: linear-gradient(90deg, #e2e6ec 0%, #eff1f5 50%, #e2e6ec 100%); background-size: 200% 100%; border-radius: 10px; }
+.esq-portada { border-radius: 0; height: clamp(160px, 26vw, 260px); }
+.esq-id { display: flex; gap: 20px; margin-top: -44px; }
+.esq-logo { border: 4px solid var(--canvas); border-radius: 50%; flex: 0 0 auto; height: 104px; width: 104px; }
+.esq-textos { display: grid; flex: 1; gap: 12px; padding-top: 56px; }
+.esq-linea { height: 14px; max-width: 520px; }
+.esq-titulo { height: 30px; max-width: 320px; }
+.esq-corta { max-width: 200px; }
+.esq-servicios { display: grid; gap: 12px; margin-top: 40px; max-width: 760px; }
+.esq-servicio { height: 76px; }
+.esqueleto-error { display: grid; gap: 14px; justify-items: center; padding: 120px 24px; text-align: center; }
+.esqueleto-error p { color: var(--text-soft); max-width: 380px; }
+.esqueleto.error .esqueleto-forma { display: none; }
+@keyframes brillo { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .esq { animation: none; } }

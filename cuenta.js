@@ -46,6 +46,12 @@ document.querySelectorAll(".password-toggle").forEach((boton) => {
   });
 });
 
+// Muestra la pantalla de carga y va al panel
+function irAlPanel() {
+  $("#cargador").hidden = false;
+  location.href = "panel.html";
+}
+
 function showMessage(text, ok = false) {
   message.textContent = text;
   message.classList.toggle("ok", ok);
@@ -88,6 +94,8 @@ form.addEventListener("submit", async (event) => {
   }
 
   submitButton.disabled = true;
+  submitButton.classList.add("cargando");
+  submitButton.textContent = mode === "registro" ? "Creando tu cuenta…" : "Entrando…";
   try {
     if (mode === "registro") {
       registrando = true;
@@ -97,7 +105,7 @@ form.addEventListener("submit", async (event) => {
       } catch (error) {
         console.error(error); // la cuenta ya existe; si falla el nombre, igual seguimos
       }
-      location.href = "panel.html";
+      irAlPanel();
     } else {
       await signInWithEmailAndPassword(auth, emailInput.value, passwordInput.value);
       // onAuthStateChanged (abajo) se encarga de ir al panel
@@ -106,6 +114,8 @@ form.addEventListener("submit", async (event) => {
     registrando = false;
     showMessage(errores[error.code] || "Algo salió mal. Inténtalo de nuevo.");
     submitButton.disabled = false;
+    submitButton.classList.remove("cargando");
+    submitButton.textContent = mode === "registro" ? "Crear cuenta" : "Entrar";
   }
 });
 
@@ -120,7 +130,7 @@ forgotButton.addEventListener("click", async () => {
 
 // Si ya hay sesión iniciada, ir directo al panel.
 onAuthStateChanged(auth, (user) => {
-  if (user && !registrando) location.href = "panel.html";
+  if (user && !registrando) irAlPanel();
 });
 
 render();

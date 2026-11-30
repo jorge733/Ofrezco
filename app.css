@@ -442,3 +442,30 @@ body.has-cart .public-footer { padding-bottom: 110px; }
 /* Ficha del vehículo en el formulario de servicios (diseño "Venta de vehículos") */
 .vehicle-fields { border: 0; display: grid; gap: 12px; margin: 0; min-width: 0; padding: 0; }
 .vehicle-fields legend { margin-bottom: 4px; padding: 0; }
+
+/* ---------- Pantallas de carga ---------- */
+
+/* Pantalla completa con el planeta y una órbita girando (panel y cuenta) */
+.cargador { align-items: center; background: var(--cream); display: flex; flex-direction: column; gap: 22px; inset: 0; justify-content: center; padding: 24px; position: fixed; text-align: center; transition: opacity .35s ease, visibility .35s ease; z-index: 1000; }
+.cargador.listo { opacity: 0; pointer-events: none; visibility: hidden; }
+.cargador-orbita { height: 92px; position: relative; width: 92px; }
+.cargador-orbita img { animation: float 3s ease-in-out infinite; height: 52px; left: 20px; position: absolute; top: 20px; width: 52px; }
+.cargador-orbita::before { animation: girar 1.1s linear infinite; border: 3px solid var(--mist); border-radius: 50%; border-top-color: var(--blue); content: ""; inset: 0; position: absolute; }
+.cargador-orbita::after { animation: girar 1.8s linear infinite; background: var(--orange); border-radius: 50%; content: ""; height: 10px; left: 41px; position: absolute; top: -4px; transform-origin: 5px 50px; width: 10px; }
+.cargador-texto { color: var(--muted); font-size: .98rem; font-weight: 600; max-width: 340px; }
+.cargador.error .cargador-orbita::before, .cargador.error .cargador-orbita::after { animation: none; border-top-color: var(--mist); opacity: 0; }
+.cargador.error .cargador-texto { color: var(--ink); }
+
+/* Ruedita chica para listas, botones y la vista previa */
+.cargando-fila { align-items: center; color: var(--muted); display: flex; font-size: .92rem; gap: 10px; grid-column: 1 / -1; list-style: none; padding: 14px 0; }
+.cargando-fila::before, .button.cargando::before, .preview-stage.cargando::after { animation: girar .8s linear infinite; border: 2px solid currentColor; border-radius: 50%; border-right-color: transparent; content: ""; flex: 0 0 auto; height: 1em; width: 1em; }
+.cargando-fila::before { border-color: var(--mist); border-top-color: var(--blue); height: 18px; width: 18px; }
+.button.cargando { opacity: .85; }
+.preview-stage.cargando::after { border-color: var(--mist); border-top-color: var(--blue); border-width: 3px; height: 34px; left: calc(50% - 17px); position: absolute; top: 160px; width: 34px; z-index: 1; }
+
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cargador-orbita img { animation: none; }
+  .cargador-orbita::before, .cargador-orbita::after, .cargando-fila::before, .button.cargando::before, .preview-stage.cargando::after { animation-duration: 2.4s; }
+}
+.sr-only { clip: rect(0 0 0 0); height: 1px; margin: -1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }

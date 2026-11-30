@@ -71,13 +71,18 @@ function pintar() {
 
 async function iniciarCompra(producto, boton) {
   boton.disabled = true;
+  boton.classList.add("cargando");
   mensaje("Abriendo el pago seguro de Flow…", true);
   try {
     const { data } = await comprar({ funcion: producto.id });
-    if (data.yaPagada) return mensaje("¡Listo! Tu pago anterior ya estaba completo y la función quedó activa.", true);
+    if (data.yaPagada) {
+      boton.classList.remove("cargando");
+      return mensaje("¡Listo! Tu pago anterior ya estaba completo y la función quedó activa.", true);
+    }
     location.href = data.url;
   } catch (error) {
     boton.disabled = false;
+    boton.classList.remove("cargando");
     mensaje(error.message || "No pudimos abrir el pago. Inténtalo de nuevo.");
   }
 }

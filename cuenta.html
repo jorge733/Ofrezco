@@ -26,9 +26,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="app.css?v=6">
 </head>
 <body>
+  <!-- Pantalla de carga mientras te llevamos a tu panel -->
+  <div class="cargador" id="cargador" role="status" aria-live="polite" hidden>
+    <div class="cargador-orbita" aria-hidden="true"><img src="logo.svg" alt=""></div>
+    <p class="cargador-texto">Entrando a tu panel…</p>
+  </div>
+
   <header class="header container">
     <a class="logo" href="index.html" aria-label="ServicePlanet, ir al inicio"><img src="logo.svg" alt="" width="36" height="36">Service<span>Planet</span></a>
   </header>
@@ -73,6 +79,6 @@
     </section>
   </main>
 
-  <script type="module" src="cuenta.js"></script>
+  <script type="module" src="cuenta.js?v=2"></script>
 </body>
 </html>

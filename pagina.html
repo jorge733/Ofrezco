@@ -22,11 +22,36 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="app.css?v=2">
-  <link rel="stylesheet" href="pagina.css?v=4">
+  <link rel="stylesheet" href="app.css?v=6">
+  <link rel="stylesheet" href="pagina.css?v=5">
 </head>
 <body class="pro-page">
-  <p class="public-status" id="estado">Cargando…</p>
+  <!-- Mientras carga: la silueta de la página (pagina.js la quita al terminar) -->
+  <div class="esqueleto" id="estado" role="status" aria-live="polite">
+    <div class="esqueleto-forma" aria-hidden="true">
+      <div class="esq esq-portada"></div>
+      <div class="pro-wrap">
+        <div class="esq-id">
+          <div class="esq esq-logo"></div>
+          <div class="esq-textos">
+            <div class="esq esq-titulo"></div>
+            <div class="esq esq-linea esq-corta"></div>
+            <div class="esq esq-linea"></div>
+          </div>
+        </div>
+        <div class="esq-servicios">
+          <div class="esq esq-servicio"></div>
+          <div class="esq esq-servicio"></div>
+          <div class="esq esq-servicio"></div>
+        </div>
+      </div>
+    </div>
+    <span class="sr-only" id="estado-texto">Cargando la página…</span>
+    <div class="esqueleto-error" id="estado-error" hidden>
+      <p>No pudimos cargar esta página. Revisa tu conexión e inténtalo de nuevo.</p>
+      <button class="button" type="button" id="estado-reintentar">Reintentar</button>
+    </div>
+  </div>
 
   <!-- Página no encontrada (404) -->
   <main class="lost" id="no-encontrado" hidden>
@@ -186,6 +211,6 @@
     </button>
   </template>
 
-  <script type="module" src="pagina.js?v=3"></script>
+  <script type="module" src="pagina.js?v=4"></script>
 </body>
 </html>

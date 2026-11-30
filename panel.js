@@ -66,6 +66,7 @@ function alElegirImagen(input, tamano, alListo) {
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
+    $("#cargador-texto").textContent = "Llevándote a iniciar sesión…";
     location.href = "cuenta.html?modo=entrar";
     return;
   }
@@ -79,19 +80,48 @@ onAuthStateChanged(auth, async (user) => {
     $("#welcome-kicker").textContent = `HOLA, ${primerNombre.toUpperCase()}. TE DAMOS LA BIENVENIDA A SERVICE PLANET`;
   }
 
-  const snap = await getDoc(doc(db, "perfiles", user.uid));
+  let snap;
+  try {
+    snap = await getDoc(doc(db, "perfiles", user.uid));
+  } catch (error) {
+    console.error(error);
+    errorDeCarga("No pudimos abrir tu panel. Revisa tu conexión e inténtalo de nuevo.");
+    return;
+  }
   if (snap.exists()) {
     perfil = snap.data();
     mostrarVistaPerfil();
     mostrarEnlace();
     activarProductos();
   } else {
+    $("#product-list").replaceChildren(); // sin perfil todavía no hay servicios que cargar
     abrirFormularioPerfil();
     mostrarBienvenida();
   }
   $("#panel").hidden = false;
   mostrarVista(!perfil ? "perfil" : location.hash === "#tienda" ? "tienda" : "inicio");
+  ocultarCargador();
 });
+
+// ---------- Pantalla de carga ----------
+
+function ocultarCargador() {
+  $("#cargador").classList.add("listo");
+  setTimeout(() => { $("#cargador").hidden = true; }, 350);
+}
+
+function errorDeCarga(texto) {
+  $("#cargador").classList.add("error");
+  $("#cargador-texto").textContent = texto;
+  $("#cargador-reintentar").hidden = false;
+}
+$("#cargador-reintentar").addEventListener("click", () => location.reload());
+
+// Pone o quita la ruedita de "guardando" en un botón
+function botonCargando(boton, cargando) {
+  boton.disabled = cargando;
+  boton.classList.toggle("cargando", cargando);
+}
 
 $("#logout").addEventListener("click", () => signOut(auth));
 
@@ -366,7 +396,7 @@ $("#profile-form").addEventListener("submit", async (event) => {
   if (RESERVADOS.includes(datos.slug)) return mostrarMensaje(mensaje, "Ese enlace no está disponible. Prueba otro.");
   if (datos.whatsapp.length < 10) return mostrarMensaje(mensaje, "Revisa el WhatsApp. Ejemplo: +56 9 1234 5678");
 
-  boton.disabled = true;
+  botonCargando(boton, true);
   mostrarMensaje(mensaje, "");
 
   try {
@@ -398,7 +428,7 @@ $("#profile-form").addEventListener("submit", async (event) => {
       : "No se pudo guardar. Inténtalo de nuevo.";
     mostrarMensaje(mensaje, texto);
   } finally {
-    boton.disabled = false;
+    botonCargando(boton, false);
   }
 });
 
@@ -426,6 +456,7 @@ const ANCHO_PC = 1280; // la página se dibuja como en una pantalla de PC y se a
 function actualizarVistaPrevia() {
   if (!perfil) return;
   $("#preview-card").hidden = false;
+  $("#preview-stage").classList.add("cargando");
   // el ?v= obliga al navegador a cargarla de nuevo con los cambios
   $("#preview-iframe").src = `${enlacePublico(perfil.slug)}${enlacePublico(perfil.slug).includes("?") ? "&" : "?"}v=${Date.now()}`;
   ajustarVistaPrevia();
@@ -453,6 +484,7 @@ document.querySelectorAll(".preview-tabs [data-device]").forEach((boton) => {
   });
 });
 $("#preview-reload").addEventListener("click", actualizarVistaPrevia);
+$("#preview-iframe").addEventListener("load", () => $("#preview-stage").classList.remove("cargando"));
 window.addEventListener("resize", ajustarVistaPrevia);
 // ---------- Barra lateral: cada sección se ve por separado ----------
 const dash = $("#panel");
@@ -558,6 +590,9 @@ function activarProductos() {
     mostrarProductos(snap.docs);
     if (!primeraVez) refrescarVistaPreviaLuego();
     primeraVez = false;
+  }, (error) => {
+    console.error(error);
+    $("#product-list").innerHTML = '<li class="panel-hint">No pudimos cargar tus servicios. Recarga la página para intentarlo de nuevo.</li>';
   });
 }
 
@@ -705,7 +740,7 @@ $("#product-form").addEventListener("submit", async (event) => {
     transmision: $("#pr-transmision").value
   };
 
-  boton.disabled = true;
+  botonCargando(boton, true);
   try {
     if (editandoId) {
       await updateDoc(doc(productosRef(), editandoId), datos);
@@ -717,7 +752,7 @@ $("#product-form").addEventListener("submit", async (event) => {
     console.error(error);
     mostrarMensaje($("#product-message"), "No se pudo guardar. Inténtalo de nuevo.");
   } finally {
-    boton.disabled = false;
+    botonCargando(boton, false);
   }
 });
 
@@ -761,6 +796,7 @@ function escucharGaleria() {
     $("#gallery-add").hidden = fotosGaleria >= MAX_FOTOS;
   }, (error) => {
     console.error(error);
+    $("#gallery-grid").replaceChildren();
     mostrarMensaje($("#gallery-message"), "No pudimos cargar tu galería. Revisa que las reglas de Firestore estén publicadas.");
   });
 }
@@ -771,6 +807,7 @@ $("#g-imagenes").addEventListener("change", async () => {
   input.value = "";
   const mensaje = $("#gallery-message");
   mostrarMensaje(mensaje, archivos.length ? "Subiendo fotos…" : "");
+  if (archivos.length) $("#gallery-add").classList.add("cargando");
   try {
     for (const archivo of archivos) {
       const imagen = await comprimirImagen(archivo, TAMANOS.servicio);
@@ -780,6 +817,8 @@ $("#g-imagenes").addEventListener("change", async () => {
   } catch (error) {
     console.error(error);
     mostrarMensaje(mensaje, "No pudimos subir una de las fotos. Prueba con otra en JPG o PNG.");
+  } finally {
+    $("#gallery-add").classList.remove("cargando");
   }
 });
 
@@ -818,6 +857,9 @@ function escucharReservas() {
       item.querySelector("button").addEventListener("click", () => cancelarReserva(documento.id, r));
       lista.append(item);
     });
+  }, (error) => {
+    console.error(error);
+    $("#booking-list").innerHTML = '<li class="panel-hint">No pudimos cargar tus reservas. Recarga la página para intentarlo de nuevo.</li>';
   });
 }
 

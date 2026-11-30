@@ -26,9 +26,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="app.css?v=5">
+  <link rel="stylesheet" href="app.css?v=6">
 </head>
 <body>
+
+  <!-- Pantalla de carga: se ve mientras revisamos la sesión y traemos tu perfil -->
+  <div class="cargador" id="cargador" role="status" aria-live="polite">
+    <div class="cargador-orbita" aria-hidden="true"><img src="logo.svg" alt=""></div>
+    <p class="cargador-texto" id="cargador-texto">Preparando tu panel…</p>
+    <button class="button" type="button" id="cargador-reintentar" hidden>Reintentar</button>
+  </div>
 
   <!-- Bienvenida animada: aparece solo la primera vez que alguien entra sin perfil -->
   <div class="welcome" id="welcome" hidden>
@@ -99,7 +106,7 @@
         </div>
       </div>
       <p class="panel-hint">Así ven tu página tus clientes. Se actualiza sola cuando guardas cambios.</p>
-      <div class="preview-stage" id="preview-stage" data-device="pc">
+      <div class="preview-stage cargando" id="preview-stage" data-device="pc">
         <div class="preview-frame"><iframe id="preview-iframe" title="Vista previa de tu página" loading="lazy"></iframe></div>
       </div>
     </section>
@@ -365,7 +372,7 @@
           </div>
         </form>
 
-        <ul class="product-list" id="product-list"></ul>
+        <ul class="product-list" id="product-list"><li class="cargando-fila">Cargando tus servicios…</li></ul>
       </section>
 
       <section class="panel-card" id="store-card" data-view="tienda">
@@ -379,7 +386,7 @@
       <section class="panel-card" id="gallery-card" data-view="trabajos" hidden>
         <h2>Trabajos realizados</h2>
         <p class="panel-hint">Sube fotos de lo que ya hiciste (hasta 12). Es lo que más confianza da a un cliente nuevo.</p>
-        <div class="gallery-grid" id="gallery-grid"></div>
+        <div class="gallery-grid" id="gallery-grid"><p class="cargando-fila">Cargando tus fotos…</p></div>
         <label class="button button-small button-outline gallery-add" id="gallery-add">Subir fotos<input type="file" accept="image/*" multiple id="g-imagenes" hidden></label>
         <p class="form-message" id="gallery-message" role="alert"></p>
       </section>
@@ -391,7 +398,7 @@
         </div>
         <p class="panel-hint">Reservas que te hicieron desde tu página. Al cancelar una, esa hora vuelve a quedar libre.</p>
         <p class="panel-hint" id="notif-estado"></p>
-        <ul class="product-list" id="booking-list"></ul>
+        <ul class="product-list" id="booking-list"><li class="cargando-fila">Cargando tus reservas…</li></ul>
       </section>
   </main>
   </div>
@@ -415,7 +422,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <script type="module" src="panel.js?v=5"></script>
-  <script type="module" src="tienda.js?v=3"></script>
+  <script type="module" src="panel.js?v=6"></script>
+  <script type="module" src="tienda.js?v=4"></script>
 </body>
 </html>
